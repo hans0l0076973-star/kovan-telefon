@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="tr" data-sayfa="kovan-telefon">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t0kBjE0tc4/rdVS3csLx9swDhNzvae5U/0ed5DNEuUM='; style-src 'sha256-19M377MiG7C+TrrQrtiUrNHxGwQuM5YgE2VdqEvi/So='; connect-src https://ntfy.sh; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)">
+<title>Kovan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23d9900a'/%3E%3C/svg%3E">
+<style>
+:root { --zemin: #f6f3ec; --yuz: #fffdf8; --yazi: #26221b; --soluk: #6f675a; --cizgi: #e2dccf; --bal: #b87503; --bal-zemin: #fdf0d3; --iyi: #2f7d4f; --kotu: #b3392f; --bal-yazi: #fff; }
+@media (prefers-color-scheme: dark) { :root { --zemin: #191714; --yuz: #232019; --yazi: #ece6d9; --soluk: #a2998a; --cizgi: #38332a; --bal: #e9a632; --bal-zemin: #3a2d12; --iyi: #74c493; --kotu: #f0897f; --bal-yazi: #221a08; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--zemin); color: var(--yazi); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom: calc(72px + env(safe-area-inset-bottom)); overflow-wrap: anywhere; }
+header { position: sticky; top: 0; z-index: 2; background: var(--zemin); border-bottom: 1px solid var(--cizgi); padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px; }
+header b { font-size: 18px; }
+#bag { margin-left: auto; font-size: 13px; color: var(--soluk); text-align: right; }
+#bag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--soluk); margin-right: 6px; }
+#bag.acik::before { background: var(--iyi); }
+#bag.kapali::before { background: var(--kotu); }
+main { max-width: 640px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+section { background: var(--yuz); border: 1px solid var(--cizgi); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+section.cagri { border-color: var(--bal); background: var(--bal-zemin); }
+h2 { font-size: 15px; margin: 0 0 8px; }
+h3 { font-size: 15px; margin: 14px 0 4px; }
+p { margin: 0 0 8px; } p:last-child { margin-bottom: 0; }
+.soluk { color: var(--soluk); font-size: 14px; }
+.sayi { font-variant-numeric: tabular-nums; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
+dt { color: var(--soluk); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+button { font: inherit; min-height: 44px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--yuz); color: var(--yazi); padding: 8px 14px; touch-action: manipulation; }
+button.ana { background: var(--bal); border-color: var(--bal); color: var(--bal-yazi); font-weight: 600; }
+button.tehlike { color: var(--kotu); }
+button:disabled { opacity: .5; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--bal); outline-offset: 2px; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+textarea { width: 100%; font: inherit; color: inherit; background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 10px; padding: 10px 12px; min-height: 48px; resize: vertical; }
+nav { position: fixed; inset: auto 0 0; background: var(--yuz); border-top: 1px solid var(--cizgi); display: flex; padding-bottom: env(safe-area-inset-bottom); z-index: 2; }
+nav button { flex: 1; border: 0; border-radius: 0; background: none; min-height: 56px; padding: 6px 4px; font-size: 14px; color: var(--soluk); }
+nav button[aria-current=page] { color: var(--yazi); font-weight: 600; box-shadow: inset 0 2px var(--bal); }
+.rozet { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 10px; background: var(--bal); color: var(--bal-yazi); font-size: 13px; line-height: 20px; }
+.balon { max-width: 86%; padding: 8px 12px; border-radius: 12px; background: var(--yuz); border: 1px solid var(--cizgi); white-space: pre-wrap; justify-self: start; }
+.balon.ben { justify-self: end; background: var(--bal-zemin); border-color: transparent; }
+.balon small { display: block; color: var(--soluk); font-size: 12px; }
+.sohbet { display: grid; gap: 8px; }
+#bildirim { position: fixed; left: 16px; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom)); max-width: 608px; margin: auto; background: var(--yazi); color: var(--zemin); border-radius: 10px; padding: 10px 14px; z-index: 3; }
+#bildirim.hata { background: var(--kotu); color: #fff; }
+[hidden] { display: none !important; }
+ul { margin: 0 0 8px; padding-left: 20px; }
+.satir { display: block; width: 100%; text-align: left; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header><b>Kovan</b><span id="bag" role="status">bağlanıyor</span></header>
+<main id="ic"></main>
+<div id="bildirim" role="status" hidden></div>
+<nav id="sekme" hidden></nav>
+<script>
+'use strict';
+// Telefon köprüsünün şifrelemesi. Aynı kod hem bilgisayarda (Node) hem telefondaki sayfada çalışır: `kovan telefon sayfa` bu dosyayı sayfaya gömer.
+// Bu yüzden yalnız iki tarafta da olan işlevleri kullanır (WebCrypto, CompressionStream) ve hiçbir şey içe aktarmaz.
+// Aktarıcı yalnız rastgele görünen konu adını ve AES-256-GCM ile şifreli metni görür; içerik üretemez, değiştiremez.
+
+/** Bir parçadaki en çok veri: şifre + base64 sonrası 4.096 baytlık mesaj sınırının altında kalır. */
+const PARCA = 2900;
+const EN_COK_PARCA = 40;
+const yazi = new TextEncoder();
+
+const b64 = (u) => { let s = ''; for (const x of u) s += String.fromCharCode(x); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64Coz = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+
+/** 32 baytlık eşleştirme anahtarından iki yönün konu adı ve şifre anahtarı. Konu adından anahtara dönülemez. */
+async function anahtarlar(ham) {
+  if (ham.length !== 32) throw new Error('Eşleştirme anahtarı geçersiz.');
+  const k = await crypto.subtle.importKey('raw', ham, 'HKDF', false, ['deriveBits']);
+  const tur = async (ad, n) => new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: yazi.encode(`kovan-telefon-1:${ad}`) }, k, n * 8));
+  const yon = async (ad) => ({ ad, konu: `kv${b64(await tur(`konu:${ad}`, 24))}`, sifre: await crypto.subtle.importKey('raw', await tur(`sifre:${ad}`, 32), 'AES-GCM', false, ['encrypt', 'decrypt']) });
+  return { bilgisayara: await yon('bilgisayara'), telefona: await yon('telefona') };
+}
+
+const akit = async (veri, akis) => new Uint8Array(await new Response(new Blob([veri]).stream().pipeThrough(akis)).arrayBuffer());
+
+/** Nesne → aktarıcıya gönderilecek metinler (sıkıştırılmış, parçalanmış, her parçası ayrı şifreli). */
+async function sifrele(yon, nesne) {
+  const veri = await akit(yazi.encode(JSON.stringify(nesne)), new CompressionStream('deflate-raw'));
+  const n = Math.max(1, Math.ceil(veri.length / PARCA));
+  if (n > EN_COK_PARCA) throw new Error('Mesaj çok büyük.');
+  const id = crypto.getRandomValues(new Uint8Array(8));
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const d = veri.subarray(i * PARCA, (i + 1) * PARCA);
+    const duz = new Uint8Array(10 + d.length);
+    duz.set(id, 0); duz[8] = i; duz[9] = n; duz.set(d, 10);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: yazi.encode(yon.ad) }, yon.sifre, duz));
+    const m = new Uint8Array(12 + c.length);
+    m.set(iv, 0); m.set(c, 12);
+    out.push(b64(m));
+  }
+  return out;
+}
+
+/** Gelen parçaları çözer ve birleştirir. `al(metin)`: mesaj tamamlanınca { id, nesne }, yoksa null. Bizim anahtarımızla yazılmamış metin yok sayılır. */
+function birlestirici(yon) {
+  const yarim = new Map();
+  return async (metin) => {
+    let duz;
+    try {
+      const m = b64Coz(metin);
+      duz = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: m.subarray(0, 12), additionalData: yazi.encode(yon.ad) }, yon.sifre, m.subarray(12)));
+    } catch {
+      return null;
+    }
+    const id = b64(duz.subarray(0, 8));
+    const [i, n] = [duz[8], duz[9]];
+    if (!n || n > EN_COK_PARCA || i >= n) return null;
+    const p = yarim.get(id) ?? Array(n).fill(null);
+    p[i] = duz.subarray(10);
+    yarim.set(id, p);
+    while (yarim.size > 20) yarim.delete(yarim.keys().next().value);
+    if (p.some((x) => !x)) return null;
+    yarim.delete(id);
+    const veri = new Uint8Array(await new Blob(p).arrayBuffer());
+    return { id, nesne: JSON.parse(new TextDecoder().decode(await akit(veri, new DecompressionStream('deflate-raw')))) };
+  };
+}
+
+const AKTARICI = 'https://ntfy.sh';
+const ic = document.getElementById('ic');
+const bag = document.getElementById('bag');
+const nav = document.getElementById('sekme');
+const bildirim = document.getElementById('bildirim');
+const depo = { al: (k) => { try { return localStorage.getItem('kovan.' + k); } catch { return null; } }, yaz: (k, v) => { try { localStorage.setItem('kovan.' + k, v); } catch { /* gizli sekme */ } }, sil: () => { try { for (const k of Object.keys(localStorage)) if (k.startsWith('kovan.')) localStorage.removeItem(k); } catch { /* yok say */ } } };
+let K = null;        // iki yönün konusu ve şifresi
+let durum = null;    // bilgisayardan gelen son durum
+let sonSes = 0;      // bilgisayarın son mesajı
+let soruldu = 0;     // yanıt beklenen ilk istek
+let sekme = 'durum';
+let rapor = null;
+let kaynak = null;
+const taslak = {};   // yazılmakta olan metinler: ekran yenilenince kaybolmasın
+const bekleyen = new Map();
+
+/** Öğe kurar. İçerik her zaman düz metindir: rapordaki ya da mesajdaki hiçbir şey sayfada kod olarak çalışamaz. */
+function e(ad, ozellik, ...cocuk) {
+  const x = document.createElement(ad);
+  for (const [k, v] of Object.entries(ozellik || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) x.addEventListener(k.slice(2), v); else if (k === 'class') x.className = v; else x.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of cocuk.flat(Infinity)) if (c != null && c !== false) x.append(c);
+  return x;
+}
+const para = (n) => (n == null ? '-' : '$' + Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const saat = (t) => new Date(t).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+let bildirimSuresi;
+function soyle(metin, hata) {
+  bildirim.textContent = metin;
+  bildirim.className = hata ? 'hata' : '';
+  bildirim.hidden = false;
+  clearTimeout(bildirimSuresi);
+  bildirimSuresi = setTimeout(() => { bildirim.hidden = true; }, hata ? 8000 : 4000);
+}
+
+async function yolla(komut) {
+  const id = Math.random().toString(36).slice(2, 10);
+  soruldu ||= Date.now();
+  try {
+    for (const p of await sifrele(K.bilgisayara, { ...komut, id, t: Date.now() })) {
+      const r = await fetch(AKTARICI + '/' + K.bilgisayara.konu, { method: 'POST', body: p });
+      if (!r.ok) throw new Error(r.status === 429 ? 'Aktarıcının sınırı doldu; birkaç dakika sonra dene.' : 'Aktarıcı ' + r.status);
+    }
+  } catch (x) {
+    soyle(x.message === 'Failed to fetch' || x.name === 'TypeError' ? 'İnternet bağlantısı yok.' : x.message, true);
+    return false;
+  }
+  if (komut.tur !== 'merhaba') { bekleyen.set(id, komut); soyle('Gönderildi.'); }
+  baglanti();
+  return true;
+}
+
+function baglanti() {
+  const yas = Date.now() - sonSes;
+  const sessiz = soruldu && Date.now() - soruldu > 15000;
+  bag.className = sessiz ? 'kapali' : sonSes && yas < 6 * 60000 ? 'acik' : '';
+  bag.textContent = sessiz ? 'bilgisayar yanıt vermiyor' : sonSes ? 'güncel: ' + new Date(sonSes).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : 'bağlanıyor';
+}
+
+function dinle() {
+  kaynak?.close();
+  const al = birlestirici(K.telefona);
+  kaynak = new EventSource(AKTARICI + '/' + K.telefona.konu + '/sse?since=' + (depo.al('son') || '1h'));
+  let sira = Promise.resolve();
+  kaynak.onmessage = (o) => {
+    sira = sira.then(async () => {
+      const m = JSON.parse(o.data);
+      if (m.event && m.event !== 'message') return;
+      const c = await al(m.message || '');
+      if (m.id) depo.yaz('son', m.id);
+      if (!c) return;
+      const n = c.nesne;
+      if (n.at < sonSes) return;
+      sonSes = n.at;
+      soruldu = 0;
+      if (n.durum) { durum = n.durum; depo.yaz('durum', JSON.stringify({ durum, at: n.at })); }
+      if (n.tur === 'sonuc' && bekleyen.delete(n.istek)) {
+        if (n.rapor) { rapor = n.rapor; sekme = 'rapor'; bildirim.hidden = true; scrollTo(0, 0); } else soyle(n.ok ? n.mesaj || 'Tamam.' : n.hata, !n.ok);
+      }
+      ciz();
+    }).catch(() => {});
+  };
+  kaynak.onerror = baglanti;
+}
+
+function kutu(anahtar, yer, satir) {
+  const t = e('textarea', { placeholder: yer, rows: satir || 2, 'aria-label': yer, oninput: () => { taslak[anahtar] = t.value; } });
+  t.value = taslak[anahtar] || '';
+  return t;
+}
+const gonderDugmesi = (yazi, sinif, is) => { const b = e('button', { type: 'button', class: sinif, onclick: async () => { b.disabled = true; if (!await is()) b.disabled = false; } }, yazi); return b; };
+
+function durumEkrani() {
+  const d = durum;
+  const h = d.hedef;
+  const t = kutu('hedef', 'Kovana yeni bir araştırma hedefi yaz', 3);
+  return [
+    (d.sorular.length + d.izinler.length) ? e('section', { class: 'cagri' }, e('p', null, d.sorular.length ? 'Kraliçenin ' + d.sorular.length + ' sorusu cevabını bekliyor.' : d.izinler.length + ' izin isteği kararını bekliyor.'), e('button', { class: 'ana', type: 'button', onclick: () => git('soru') }, 'Cevapla')) : null,
+    h ? e('section', null, e('h2', null, 'Hedef #' + h.id + (h.bitti ? ' · bitti' : ' · sürüyor')), e('p', null, h.metin), e('dl', null,
+      Object.entries(h.gorev).map(([k, n]) => [e('dt', null, 'Görev, ' + k), e('dd', null, String(n))]),
+      e('dt', null, 'Harcanan'), e('dd', null, para(h.maliyet) + (h.butce ? ' / ' + para(h.butce) : '')),
+      e('dt', null, 'Doğrulanmış kayıt'), e('dd', null, String(d.kutuphane)))) : null,
+    e('section', null, e('h2', null, 'Yeni hedef'), t, e('div', { class: 'dugmeler' }, gonderDugmesi('Hedefi ver', 'ana', async () => { const m = t.value.trim(); if (!m) return false; const o = await yolla({ tur: 'hedef', metin: m }); if (o) { taslak.hedef = ''; t.value = ''; } return false; }))),
+    e('section', null, e('h2', null, 'Ekip'), e('dl', null, d.ajanlar.map((a) => [e('dt', null, a.ad), e('dd', null, a.durum)]), e('dt', null, 'Bugün harcanan'), e('dd', null, para(d.maliyet.bugun) + ' / ' + para(d.maliyet.gun_tavan))),
+      e('div', { class: 'dugmeler' }, e('button', { type: 'button', onclick: () => yolla({ tur: 'merhaba' }) }, 'Yenile'), e('button', { type: 'button', class: 'tehlike', onclick: () => { if (confirm('Nöbet durdurulsun mu? Yeniden başlatmak bilgisayardan yapılır.')) yolla({ tur: 'durdur' }); } }, 'Nöbeti durdur'))),
+  ];
+}
+
+function soruEkrani() {
+  const d = durum;
+  if (!d.sorular.length && !d.izinler.length) return [e('section', null, e('p', { class: 'soluk' }, 'Cevabını bekleyen soru ya da izin isteği yok.'))];
+  return [
+    d.sorular.length > 1 ? e('section', { class: 'cagri' }, e('p', null, 'Hepsinde kraliçenin önerisini kabul edebilirsin.'), gonderDugmesi('Sen karar ver', 'ana', () => yolla({ tur: 'cevap', hepsi: true }))) : null,
+    ...d.sorular.map((s) => {
+      const t = kutu('soru' + s.id, 'Kendi cevabın');
+      return e('section', null, e('p', null, s.soru), s.oneri ? e('p', { class: 'soluk' }, 'Önerisi: ' + s.oneri) : null,
+        s.secenekler ? e('div', { class: 'dugmeler' }, s.secenekler.map((x) => gonderDugmesi(x, x === s.oneri ? 'ana' : '', () => yolla({ tur: 'cevap', soru: s.id, metin: x })))) : [t, e('div', { class: 'dugmeler' },
+          s.oneri ? gonderDugmesi('Öneriyi kabul et', 'ana', () => yolla({ tur: 'cevap', soru: s.id })) : null,
+          gonderDugmesi('Cevabımı gönder', '', async () => Boolean(t.value.trim()) && yolla({ tur: 'cevap', soru: s.id, metin: t.value.trim() })))]);
+    }),
+    ...d.izinler.map((z) => {
+      const t = kutu('izin' + z.id, 'Gerekçe (isteğe bağlı)', 1);
+      return e('section', null, e('h2', null, 'İzin: ' + z.tur), e('p', null, z.ozet), e('p', { class: 'soluk' }, z.isteyen + ': ' + (z.gerekce || '')), t, e('div', { class: 'dugmeler' },
+        gonderDugmesi('Onayla', 'ana', () => yolla({ tur: 'izin', izin: z.id, karar: 'onay', metin: t.value })), gonderDugmesi('Reddet', 'tehlike', () => yolla({ tur: 'izin', izin: z.id, karar: 'ret', metin: t.value }))));
+    }),
+  ];
+}
+
+function sohbetEkrani() {
+  const t = kutu('sohbet', 'Kraliçeye yaz');
+  return [
+    e('div', { class: 'sohbet' }, durum.sohbet.length ? durum.sohbet.map((m) => e('div', { class: 'balon' + (m.ben ? ' ben' : '') }, m.metin, e('small', null, saat(m.at)))) : e('p', { class: 'soluk' }, 'Henüz konuşma yok. Kraliçe yazdığını görünce uyanır ve buradan yanıtlar.')),
+    e('section', null, t, e('div', { class: 'dugmeler' }, gonderDugmesi('Gönder', 'ana', async () => { const m = t.value.trim(); if (!m) return false; const o = await yolla({ tur: 'mesaj', metin: m }); if (o) { taslak.sohbet = ''; t.value = ''; } return false; }))),
+  ];
+}
+
+/** Rapor metni: başlık, madde ve paragraf. Biçim işaretleri ayıklanır, gerisi düz metindir. */
+function metinCiz(m) {
+  const out = [];
+  let ul = null;
+  for (const ham of m.split('\n')) {
+    const s = ham.replace(/\*\*|__|`/g, '').trim();
+    if (!s || /^[-|:\s]+$/.test(s)) { ul = null; continue; }
+    const madde = /^[-*•]\s+(.*)/.exec(s);
+    if (madde) { if (!ul) out.push(ul = e('ul')); ul.append(e('li', null, madde[1])); continue; }
+    ul = null;
+    const b = /^#{1,6}\s+(.*)/.exec(s);
+    out.push(b ? e('h3', null, b[1]) : e('p', null, s.replace(/^\||\|$/g, '').trim()));
+  }
+  return out;
+}
+
+function raporEkrani() {
+  if (rapor) return [e('div', null, e('button', { type: 'button', onclick: () => { rapor = null; ciz(); } }, '← Raporlar')), e('section', null, e('h2', null, 'Hedef #' + rapor.id + ': ' + rapor.baslik), rapor.bayat ? e('p', { class: 'soluk' }, '⚠ Bu raporun ' + rapor.bayat + ' dayanağı sonradan değişti.') : null, metinCiz(rapor.metin))];
+  return [e('section', null, e('h2', null, 'Raporlar'), durum.raporlar.length ? durum.raporlar.map((r) => e('button', { type: 'button', class: 'satir', onclick: () => yolla({ tur: 'rapor', hedef: r.id }) }, '#' + r.id + ' ' + r.metin, e('span', { class: 'soluk' }, ' · ' + saat(r.at) + (r.bitti ? '' : ' · ara rapor')))) : e('p', { class: 'soluk' }, 'Henüz rapor yok.')),
+    e('section', null, e('h2', null, 'Bu telefon'), e('p', { class: 'soluk' }, 'Telefonunu kaybedersen bilgisayarda "kovan telefon kopar" yaz; bu sayfa bir daha bağlanamaz.'), e('button', { type: 'button', class: 'tehlike', onclick: () => { if (confirm('Bu telefondaki eşleştirme silinsin mi?')) { depo.sil(); location.replace(location.pathname); } } }, 'Eşleştirmeyi sil'))];
+}
+
+const EKRAN = { durum: ['Durum', durumEkrani], soru: ['Sorular', soruEkrani], sohbet: ['Kraliçe', sohbetEkrani], rapor: ['Raporlar', raporEkrani] };
+function git(s) { sekme = s; if (s !== 'rapor') rapor = null; ciz(); scrollTo(0, 0); }
+
+function ciz() {
+  baglanti();
+  nav.hidden = !durum;
+  if (!durum) {
+    const yok = soruldu && Date.now() - soruldu > 15000;
+    ic.replaceChildren(e('section', null, e('p', null, yok ? 'Bilgisayar yanıt vermiyor. Nöbet kapalı olabilir; bilgisayarda "kovan nobet baslat" çalışınca burası kendiliğinden dolar.' : 'Bilgisayara bağlanılıyor…')));
+    return;
+  }
+  const n = durum.sorular.length + durum.izinler.length;
+  nav.replaceChildren(...Object.entries(EKRAN).map(([k, [ad]]) => e('button', { type: 'button', 'aria-current': k === sekme ? 'page' : null, onclick: () => git(k) }, ad, k === 'soru' && n ? e('span', { class: 'rozet' }, String(n)) : null)));
+  // Yazılırken yenileme imleci kaçırmasın: yazı kutusu odaktaysa ekran olduğu gibi kalır.
+  if (document.activeElement?.tagName === 'TEXTAREA' && ic.contains(document.activeElement) && ic.dataset.sekme === sekme && document.activeElement.value) return;
+  ic.dataset.sekme = sekme;
+  ic.replaceChildren(...EKRAN[sekme][1]().filter(Boolean));
+}
+
+async function basla() {
+  const adres = location.hash.slice(1);
+  if (adres) depo.yaz('anahtar', adres);
+  const ham = adres || depo.al('anahtar');
+  // Ana ekrandan açılan sayfanın deposu ayrı olabilir: anahtar, sayfa ana ekrandan açılana kadar adres çubuğunda kalır, sonra silinir.
+  if (adres && (navigator.standalone || matchMedia('(display-mode: standalone)').matches || !('standalone' in navigator))) history.replaceState(null, '', location.pathname);
+  try { K = ham && await anahtarlar(b64Coz(ham)); } catch { K = null; }
+  if (!K) {
+    bag.textContent = 'eşleşmemiş';
+    ic.replaceChildren(e('section', null, e('h2', null, 'Bu telefon eşleşmemiş'), e('p', null, 'Bilgisayarda "kovan telefon bagla" yaz ve ekrandaki kareli kodu telefonun kamerasıyla okut.')));
+    return;
+  }
+  try { const s = JSON.parse(depo.al('durum')); if (s) { durum = s.durum; sonSes = s.at; } } catch { /* ilk açılış */ }
+  ciz();
+  dinle();
+  yolla({ tur: 'merhaba' });
+  let sonMerhaba = Date.now();
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && Date.now() - sonMerhaba > 5 * 60000) { sonMerhaba = Date.now(); yolla({ tur: 'merhaba' }); }
+    if (durum) baglanti(); else ciz();
+  }, 5000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (kaynak.readyState === 2) dinle();
+    if (Date.now() - sonMerhaba > 30000) { sonMerhaba = Date.now(); yolla({ tur: 'merhaba' }); }
+  });
+}
+basla();
+</script>
+</body>
+</html>
